@@ -7,7 +7,11 @@ export default function Navbar() {
   const navigate = useNavigate()
 
   const handleLogout = () => {
-    logout()
+    // Clear all authentication data from storage before leaving the session.
+    localStorage.removeItem('stayhealthy_user')
+    localStorage.removeItem('stayhealthy_token')
+    sessionStorage.clear()
+    logout() // also resets the in-memory auth state
     navigate('/')
   }
 

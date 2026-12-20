@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { api } from '../api'
 
 // Doctor search used in the Appointment Booking flow.
+// Selecting a speciality navigates to the search-results route for it.
 export default function FindDoctorSearch({ onSelect }) {
   const [query, setQuery] = useState('')
   const [doctors, setDoctors] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [speciality, setSpeciality] = useState('')
+  const navigate = useNavigate()
 
   useEffect(() => {
     let active = true
@@ -18,9 +22,25 @@ export default function FindDoctorSearch({ onSelect }) {
     return () => { active = false }
   }, [query])
 
+  const specialities = [...new Set(doctors.map((d) => d.specialty))].sort()
+
+  const onSpecialityChange = (e) => {
+    const value = e.target.value
+    setSpeciality(value)
+    if (value) {
+      // Navigate to the search-results route based on the selected speciality.
+      navigate(`/search-results?speciality=${encodeURIComponent(value)}`)
+    }
+  }
+
   return (
     <section className="card">
       <h2>Find a doctor</h2>
+      <label htmlFor="speciality-select">Speciality</label>
+      <select id="speciality-select" value={speciality} onChange={onSpecialityChange}>
+        <option value="">All specialities</option>
+        {specialities.map((s) => <option key={s} value={s}>{s}</option>)}
+      </select>
       <label htmlFor="doctor-search">Search by name or specialty</label>
       <input
         id="doctor-search"
