@@ -1,0 +1,2 @@
+$ curl -X POST http://127.0.0.1:4000/api/auth/login -H "Content-Type: application/json" -d '{"email":"curl3@test.com","password":"Password123"}'
+{"user":{"id":3,"role":"Patient","name":"Curl User","email":"curl3@test.com","phone":"+1 555 000 1111"},"token":"d9512ba0-18ff-4a59-8ff4-0dbe6640636a"}
